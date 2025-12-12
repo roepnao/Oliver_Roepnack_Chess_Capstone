@@ -1,0 +1,209 @@
+.pieceSvg {
+  width: 90%;
+  height: 90%;
+  pointer-events: none;
+  user-select: none;
+}
+
+.clockSvg {
+    width: 28px;
+    height: 28px;
+    user-select: none;
+    pointer-events: none;
+    margin-right: 5px;
+}
+
+body{
+  font-family: Arial, Helvetica, sans-serif;
+  background:#292929;
+  color:#eee;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  padding:12px;
+}
+
+h1{ margin:6px 0 12px; }
+
+#btnGuest {
+  display: block;
+  margin: 10px auto;   /* center horizontally */
+}
+
+#userRow {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 10px;
+}
+
+#timeSelectBox button {
+  margin: 6px;
+  padding: 10px 16px;
+  background:#333;
+  border:1px solid #555;
+  color:white;
+  cursor:pointer;
+}
+
+#btnLogout {
+  margin-bottom: 10px;
+  background: #470101;
+  border-color: #770000;
+}
+#btnLogout:hover {
+  background: #770000;
+}
+
+#userStats {
+    text-align: center;
+    font-size: 16px;
+    margin-top: 5px;
+    line-height: 1.4em;
+}
+
+#userStats .elo-line {
+    font-weight: bold;
+    font-size: 16px;
+    margin-bottom: 4px;
+}
+
+#userStats .stats-line {
+    font-size: 16px;
+    opacity: 0.9;
+}
+
+#topLayout {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 40px; /* space between left and right areas */
+  margin-bottom: 20px;
+}
+
+#controls{
+  margin-bottom:10px;
+  display:flex; 
+  flex-direction: row;
+  gap:8px; 
+  align-items:center;
+}
+
+#btnRooms:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.room-input-group {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  margin-bottom: 10px;
+}
+
+.room-input-group input {
+  margin: 5px 0;
+  width: 200px;
+}
+
+#boardWrapper {
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;
+    margin-top: 10px;
+}
+
+#rightPanel {
+  margin-left: 15px;
+  padding: 10px;
+  width: 120px;
+  height: 493px; /* board height - padding - border */
+  text-align: center;
+  overflow-y: auto;
+  background: #1e1e1e;
+  border: 3px solid #333;
+  color: #fff;
+}
+
+#rightPanel h3 {
+  margin-top: 0px;
+  text-align: center;
+}
+
+#clockBox {
+  border: 2px solid #333;
+  padding: 5px;
+  margin-bottom: 5px;
+  background: #1e1e1e;
+  font-size: 20px;
+}
+
+.clockRow {
+  display: flex;
+  justify-content: space-between;
+  padding: 0px;
+}
+
+.clockTime {
+  font-family: monospace;
+  font-size: 18px;
+  margin-top: 4px;
+  margin-right: 5px;
+}
+
+#moveHistory {
+  font-size: 14px;
+  text-align:  left;
+  line-height: 1.4em;
+  white-space: pre-line; /* allow clean newlines */
+}
+
+#board{
+  display:grid;
+  grid-template-columns: repeat(8,64px);
+  grid-template-rows: repeat(8,64px);
+  border:3px solid #333;
+}
+
+.cell{
+  width:64px;
+  height:64px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  user-select:none;
+  cursor:pointer;
+  font-family: inherit;
+  font-size: inherit;
+  overflow: hidden;
+}
+
+.light {
+  background: #d5d7d0;
+}
+
+.dark {
+  background: #6a9c76;
+}
+
+.sel{ outline:3px solid rgba(0,200,0,0.8); }
+.mv{ background: rgba(255,255,0,0.6) !important; }
+
+#status{ margin-top:12px; }
+
+button{
+  padding:8px 12px;
+  background:#2b2b2b;
+  color:#fff;
+  border:1px solid #444;
+  cursor:pointer;
+}
+
+#log{
+  margin-top:8px;
+  font-size:13px;
+  color:#ccc;
+  max-width:520px;
+  text-align:left;
+}

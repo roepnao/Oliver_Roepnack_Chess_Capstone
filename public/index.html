@@ -1,0 +1,266 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8" />
+<title>Charlie's Chess Championship</title>
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+<h1>Charlie's Chess Championship</h1>
+
+<!-- AUTH AREA (HIDDEN WHEN LOGGED IN) -->
+<div id="authArea">
+  <form id="signupForm">
+    <input name="username" placeholder="Username" required>
+    <input name="password" type="password" placeholder="Password" required>
+    <button type="submit">Sign Up</button>
+  </form>
+
+
+  <form id="loginForm">
+    <input name="username" placeholder="Username" required>
+    <input name="password" type="password" placeholder="Password" required>
+    <button type="submit">Login</button>
+  </form>
+
+  <button id="btnGuest">Play as Guest</button>
+</div>
+
+<!-- LOGGED-IN BANNER / LOGOUT -->
+ <div id="userRow">
+  <div id="userBanner" style="display:none; margin-bottom:10px; font-size:18px;"></div>
+  <button id="btnLogout" style="display:none;">Logout</button>
+</div> 
+
+<!-- USER STATS -->
+<div id="userStats" style="display:none; margin-bottom:10px;"></div>
+
+<div id="topLayout">
+
+  <!-- GAME CONTROLS -->
+  <div id="controls">
+    <button id="btnJoinRanked" disabled>Join Ranked</button>
+    <button id="btnJoinCasual">Join Casual</button>
+    <button id="btnResign" disabled>Resign</button>
+    <button id="btnOfferDraw" disabled>Offer Draw</button>
+    <button id="btnRooms">Rooms</button>
+    <div id="info">Not connected</div>
+  </div>
+
+</div>
+
+<div id="rankedPopup" style="
+  display:none;
+  position:fixed;
+  left:50%;
+  top:50%;
+  transform:translate(-50%, -50%);
+  background:#222;
+  padding:20px;
+  border:2px solid #666;
+  text-align:center;
+  width:260px;
+">
+  <h3 style="margin-top:0;">Searching Ranked Match</h3>
+  <div id="rankedTimer">Time: 0s</div>
+  <br>
+  <div id="rankedRange">Range: ±0</div>
+  <br>
+  <button id="btnCancelRanked">Cancel</button>
+</div>
+
+<div id="casualPopup" style="
+  display:none;
+  position:fixed;
+  left:50%;
+  top:50%;
+  transform:translate(-50%, -50%);
+  background:#222;
+  padding:20px;
+  border:2px solid #666;
+  text-align:center;
+  width:300px;
+">
+  <h3 style="margin-top:0;">Searching Casual Match</h3>
+  <div id="casualStatus">Searching...</div>
+  <br>
+  <div id="casualTimer">Time: 0s</div>
+  <br>
+  <button id="btnCancelCasual">Cancel</button>
+</div>
+
+<div id="rematchBox" style="
+  display:none;
+  position:fixed;
+  left:50%;
+  top:50%;
+  transform:translate(-50%, -50%);
+  background:#222;
+  padding:20px;
+  border:2px solid #666;
+  text-align:center;
+">
+  <div id="rematchText">Rematch?</div>
+
+  <button id="btnAcceptRematch">Rematch</button>
+  <button id="btnDeclineRematch">Exit</button>
+</div>
+
+
+<div id="drawBox" style="
+  display:none;
+  position:fixed;
+  left:50%;
+  top:50%;
+  transform:translate(-50%, -50%);
+  background:#222;
+  padding:20px;
+  border:2px solid #666;
+  text-align:center;
+">
+  <div id="drawText">Opponent offers a draw.</div>
+  <button id="btnDrawAccept">Accept</button>
+  <button id="btnDrawDecline">Decline</button>
+</div>
+
+<div id="roomBox" style="
+  display:none;
+  position:fixed;
+  left:50%;
+  top:50%;
+  transform:translate(-50%, -50%);
+  background:#222;
+  padding:20px;
+  border:2px solid #666;
+  text-align:center;
+">
+  <h4>Room Manager</h4>
+
+  <div class="room-input-group">
+    <input id="roomNameInput" placeholder="Room name">
+    <input id="roomPasswordInput" placeholder="Password (optional)" type="password">
+  </div>
+
+  <button id="btnCreateRoom">Create Room</button>
+
+  <h4>Available Rooms</h4>
+  <div id="roomList">None</div>
+
+  <br>
+  <button id="btnCloseRooms">Close</button>
+</div>
+
+<!-- TIME CONTROL MENU -->
+<div id="timeSelectBox" style="
+  display:none;
+  position:fixed;
+  left:50%;
+  top:50%;
+  transform:translate(-50%, -50%);
+  background:#222;
+  padding:20px;
+  border:2px solid #666;
+  text-align:center;
+">
+  <h3>Select Time Control</h3>
+
+  <button class="timeChoice" data-mode="bullet">Bullet (1 min)</button>
+  <button class="timeChoice" data-mode="blitz">Blitz (5 min)</button>
+  <button class="timeChoice" data-mode="rapid">Rapid (10 min)</button>
+
+  <br><br>
+  <button id="btnTimeCancel">Cancel</button>
+</div>
+
+<!-- BOARD wRAPPER / STATUS / LOG -->
+<div id="boardWrapper">
+  <div id="board"></div>
+  <div id="rightPanel">
+    <div id="clockBox">
+      <div class="clockRow">
+          <img class="clockSvg" src="/pieces/cardinal/bK.svg">
+          <span id="blackClock" class="clockTime">00:00</span>
+      </div>
+
+      <div class="clockRow">
+          <img class="clockSvg" src="/pieces/cardinal/wK.svg">
+          <span id="whiteClock" class="clockTime">00:00</span>
+      </div>
+    </div>
+    <h4>Move History</h4>
+    <div id="moveHistory"></div>
+  </div>
+</div>
+<div id="status">—</div>
+<div id="log"></div>
+
+<!-- LIBS -->
+<script src="https://cdn.jsdelivr.net/npm/chess.js"></script>
+<script src="/socket.io/socket.io.js"></script>
+
+<!-- CLIENT LOGIC -->
+<script src="/client.js"></script>
+
+<script>
+document.getElementById("signupForm").addEventListener("submit", async (e) => {
+    e.preventDefault();
+
+    const form = e.target;
+    const data = new FormData(form);
+
+    const res = await fetch("/signup", {
+        method: "POST",
+        body: data,
+    });
+
+    // Username taken or other failure
+    if (res.status === 400) {
+        const msg = await res.json();
+        alert(msg.error);
+        return;
+    }
+
+    // Signup succeeded → reload page
+    window.location.reload();
+});
+</script>
+
+<script>
+document.getElementById("loginForm").addEventListener("submit", async (e) => {
+    e.preventDefault();
+
+    const form = e.target;
+    const data = new FormData(form);
+
+    const res = await fetch("/login", {
+        method: "POST",
+        body: data
+    });
+
+    if (res.status === 401) {
+        const msg = await res.json();
+        alert(msg.error);   // <-- Show error instead of redirecting to /local
+        return;
+    }
+
+    // Login successful → reload homepage
+    window.location.reload();
+});
+</script>
+
+<script>
+document.getElementById("btnGuest").addEventListener("click", async () => {
+    const res = await fetch("/guest", { method: "POST" });
+    const data = await res.json();
+
+    if (data.success) {
+        window.location.reload(); // loads guest session into page
+    }
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,6 @@
+1. npm install
+2. node server.js
+3. open http://localhost:3000 in browser (2 windows for 2 users)
+4. log in as guest or use accounts:
+	ojroep ojroep-pass
+	user2 user2-pass
